@@ -27,13 +27,13 @@ Before publishing, update the package name, version, and metadata in `package.js
 
 ```json
 {
-  "name": "@your-scope/http-client",
+  "name": "httprest-client",
   "version": "1.0.0",
-  "description": "Your description",
-  "author": "Your Name",
+  "description": "A lightweight, feature-rich HTTP client with interceptors, retry logic, and timeout handling",
+  "author": "Sadinho",
   "repository": {
     "type": "git",
-    "url": "https://github.com/yourusername/http-client.git"
+    "url": "git+https://github.com/sadinho/httpClient.git"
   }
 }
 ```
@@ -70,7 +70,7 @@ npm publish --access public
 ```
 
 ### 5. Verify publication
-Check your package on https://www.npmjs.com/package/@your-scope/http-client
+Check your package on https://www.npmjs.com/package/httprest-client
 
 ## GitHub Actions (Automatic Publishing)
 
@@ -94,12 +94,12 @@ The repository includes a GitHub Actions workflow (`.github/workflows/test-build
 Once published, users can install your package:
 
 ```bash
-npm install @your-scope/http-client
+npm install httprest-client
 ```
 
 ### Example usage:
 ```typescript
-import { HttpClient } from '@http-client/core';
+import { HttpClient } from 'httprest-client';
 
 const client = new HttpClient({
   baseURL: 'https://api.example.com'
@@ -121,7 +121,7 @@ const response = await client.get('/data');
 
 ### Name not available
 - Choose a different package name
-- Consider using a scope: `@your-scope/package-name`
+- Use a unique name that is available on npm
 
 ## Best Practices
 

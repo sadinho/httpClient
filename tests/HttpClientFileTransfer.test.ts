@@ -5,10 +5,11 @@ import {
   inferExtensionFromMimeType,
 } from '../src/lib/HttpClientFileTransfer';
 import { HttpResponse } from '../src/lib/HttpClient';
+import { vi } from 'vitest';
 
 describe('HttpClient fileTransfer helpers', () => {
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
 
     Object.defineProperty(URL, 'createObjectURL', {
       writable: true,
@@ -105,11 +106,11 @@ describe('HttpClient fileTransfer helpers', () => {
   });
 
   it('should trigger blob download and return filename', () => {
-    const createObjectURLSpy = jest.spyOn(URL, 'createObjectURL').mockReturnValue('blob:mock-url');
-    const revokeObjectURLSpy = jest.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
+    const createObjectURLSpy = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:mock-url');
+    const revokeObjectURLSpy = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
 
-    const clickSpy = jest.fn();
-    const createElementSpy = jest.spyOn(document, 'createElement').mockReturnValue({
+    const clickSpy = vi.fn();
+    const createElementSpy = vi.spyOn(document, 'createElement').mockReturnValue({
       click: clickSpy,
       href: '',
       download: '',
@@ -137,8 +138,8 @@ describe('HttpClient fileTransfer helpers', () => {
   });
 
   it('should trigger blob download with fallback plus extension when header filename is missing', () => {
-    const clickSpy = jest.fn();
-    const createElementSpy = jest.spyOn(document, 'createElement').mockReturnValue({
+    const clickSpy = vi.fn();
+    const createElementSpy = vi.spyOn(document, 'createElement').mockReturnValue({
       click: clickSpy,
       href: '',
       download: '',

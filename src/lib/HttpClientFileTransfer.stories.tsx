@@ -38,7 +38,7 @@ export const DownloadFile: Story = {
     return (
       <div style={{ fontFamily: 'monospace', whiteSpace: 'pre-wrap' }}>
         {`// Download file from blob response
-import { HttpClient, downloadBlob, extractFilenameFromContentDisposition } from '@http-client/core';
+import { HttpClient, downloadBlob, extractFilenameFromContentDisposition } from 'httprest-client';
 
 const client = new HttpClient();
 
@@ -66,7 +66,7 @@ export const ExtractFilename: Story = {
     return (
       <div style={{ fontFamily: 'monospace', whiteSpace: 'pre-wrap' }}>
         {`// Extract filename from header
-import { extractFilenameFromContentDisposition } from '@http-client/core';
+import { extractFilenameFromContentDisposition } from 'httprest-client';
 
 const header = 'attachment; filename="report-2024.pdf"';
 const filename = extractFilenameFromContentDisposition(header);
@@ -85,7 +85,7 @@ export const GetFilenameFromHeaders: Story = {
     return (
       <div style={{ fontFamily: 'monospace', whiteSpace: 'pre-wrap' }}>
         {`// Get filename from response headers
-import { getFilenameFromResponseHeaders } from '@http-client/core';
+import { getFilenameFromResponseHeaders } from 'httprest-client';
 
 const client = new HttpClient();
 const response = await client.get('/api/file', { responseType: 'blob' });
@@ -105,7 +105,7 @@ export const InferExtension: Story = {
     return (
       <div style={{ fontFamily: 'monospace', whiteSpace: 'pre-wrap' }}>
         {`// Infer file extension from MIME type
-import { inferExtensionFromMimeType } from '@http-client/core';
+import { inferExtensionFromMimeType } from 'httprest-client';
 
 const ext1 = inferExtensionFromMimeType('application/pdf'); // ".pdf"
 const ext2 = inferExtensionFromMimeType('image/jpeg'); // ".jpg"
@@ -132,7 +132,7 @@ import {
   extractFilenameFromContentDisposition,
   inferExtensionFromMimeType,
   getFilenameFromResponseHeaders
-} from '@http-client/core';
+} from 'httprest-client';
 
 const client = new HttpClient({
   baseURL: 'https://api.example.com'
@@ -178,7 +178,7 @@ export const DownloadMultiple: Story = {
     return (
       <div style={{ fontFamily: 'monospace', whiteSpace: 'pre-wrap' }}>
         {`// Download multiple files
-import { HttpClient, downloadBlob, getFilenameFromResponseHeaders } from '@http-client/core';
+import { HttpClient, downloadBlob, getFilenameFromResponseHeaders } from 'httprest-client';
 
 const client = new HttpClient({ baseURL: 'https://api.example.com' });
 

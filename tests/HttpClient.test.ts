@@ -2,6 +2,7 @@ import HttpClient, {
   HttpClientError,
   HttpClientTimeoutError,
 } from '../src/lib/HttpClient';
+import { vi } from 'vitest';
 
 const createMockResponse = ({
   data,
@@ -39,12 +40,12 @@ const createMockResponse = ({
 };
 
 describe('HttpClient', () => {
-  const fetchMock = jest.fn();
+  const fetchMock = vi.fn();
 
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
     fetchMock.mockReset();
-    jest.useRealTimers();
+    vi.useRealTimers();
     global.fetch = fetchMock as unknown as typeof fetch;
   });
 
@@ -139,7 +140,7 @@ describe('HttpClient', () => {
       })
     );
 
-    const onRejected = jest.fn();
+    const onRejected = vi.fn();
     const client = HttpClient.create({ baseURL: 'https://api.oms.com' });
 
     client.interceptors.request.use(undefined, onRejected);
@@ -334,7 +335,7 @@ describe('HttpClient', () => {
   });
 
   it('should throw HttpClientTimeoutError when timeout is exceeded', async () => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
 
     fetchMock.mockImplementation((_url: string, config: RequestInit) => {
       return new Promise((_resolve, reject) => {
@@ -349,7 +350,7 @@ describe('HttpClient', () => {
 
     const promise = client.get('/slow');
 
-    jest.advanceTimersByTime(60);
+    vi.advanceTimersByTime(60);
 
     await expect(promise).rejects.toBeInstanceOf(HttpClientTimeoutError);
   });
@@ -393,7 +394,7 @@ describe('HttpClient', () => {
   });
 
   it('should use retryDelay callback when retrying network errors', async () => {
-    const retryDelay = jest.fn().mockReturnValue(0);
+    const retryDelay = vi.fn().mockReturnValue(0);
 
     fetchMock.mockRejectedValueOnce(new Error('network down')).mockResolvedValueOnce(
       createMockResponse({

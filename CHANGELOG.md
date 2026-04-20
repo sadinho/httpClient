@@ -52,5 +52,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Network error handling
 - Interceptor system for request/response modification
 
-[Unreleased]: https://github.com/yourusername/http-client/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/yourusername/http-client/releases/tag/v1.0.0
+[Unreleased]: https://github.com/sadinho/httpClient/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/sadinho/httpClient/releases/tag/v1.0.0

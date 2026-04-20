@@ -10,8 +10,8 @@ Be respectful and inclusive. Treat everyone with kindness and professionalism.
 
 ### 1. Fork and clone the repository
 ```bash
-git clone https://github.com/yourusername/http-client.git
-cd http-client
+git clone https://github.com/sadinho/httpClient.git
+cd httpClient
 ```
 
 ### 2. Install dependencies

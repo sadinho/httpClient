@@ -1,14 +1,28 @@
 # HTTP Client
 
-> **Axios-compatible HTTP client library** with TypeScript support, interceptors, retry logic, and timeout handling — without the axios dependency.
+> **A drop-in replacement for Axios** with TypeScript support, interceptors, retry logic, and timeout handling — without the axios dependency.
 
-A lightweight, feature-rich HTTP client for React and Node.js projects that maintains API compatibility with Axios while reducing bundle size and dependencies.
+**Migration ready for teams replacing Axios.**
+
+A modern HTTP client for React and Node.js teams that want to replace Axios with a smaller, dependency-free, Fetch-based alternative.
+
+> **Security note:** this project was created in response to recent security concerns and failures reported around Axios. The goal is to provide a modern, smaller, dependency-free alternative for teams that want to move away from axios in production.
 
 **[Português Brasileiro](./README.pt-BR.md)** | English
 
+## Why Not Axios?
+
+Axios is a solid library, but many teams now want a smaller client with no production dependencies, a simpler runtime profile, and a cleaner security posture. HTTP Client is built for that migration path.
+
+- Replace Axios with minimal code changes
+- Remove a production dependency from your stack
+- Use a Fetch-based transport layer
+- Keep interceptors, timeout, retry, and file helpers
+- Adopt a client created specifically after recent Axios security concerns
+
 ## Why HTTP Client?
 
-- 🎯 **Axios-Compatible API**: Drop-in replacement for Axios without changing your code patterns
+- 🎯 **Replace Axios**: Drop-in replacement for Axios without changing your code patterns
 - 🚀 **Lightweight**: ~15KB gzipped, zero production dependencies
 - 📝 **Fully Typed**: Complete TypeScript support
 - 🔄 **Interceptors**: Request and response interceptors (same pattern as Axios)
@@ -17,6 +31,55 @@ A lightweight, feature-rich HTTP client for React and Node.js projects that main
 - 📦 **File Transfer**: Utilities for downloading and handling files
 - 🎯 **Flexible**: Support for all HTTP methods and response types
 - ⚡ **Fast**: Built on modern Fetch API
+
+## Axios Comparison
+
+| Capability | HTTP Client | Axios |
+| --- | --- | --- |
+| Drop-in API replacement | Yes | Yes |
+| Production dependencies | Zero | Yes |
+| Bundled size | Smaller | Larger |
+| TypeScript support | Native | Native |
+| Interceptors | Yes | Yes |
+| Retry support | Built-in | Requires extra setup |
+| Timeout handling | Built-in | Yes |
+| File transfer helpers | Yes | Limited |
+| Transport layer | Fetch API | Custom adapter layer |
+| Security posture | Designed as a lean alternative | Depends on upstream package lifecycle |
+
+## Migrating from Axios
+
+The API is intentionally familiar so most Axios code can be moved with minimal changes.
+
+| Axios | HTTP Client |
+| --- | --- |
+| `axios.create({ baseURL })` | `new HttpClient({ baseURL })` |
+| `axios.get('/users')` | `api.get('/users')` |
+| `axios.post('/users', data)` | `api.post('/users', data)` |
+| `axios.interceptors.request.use(...)` | `api.interceptors.request.use(...)` |
+| `axios.interceptors.response.use(...)` | `api.interceptors.response.use(...)` |
+
+```typescript
+// Axios
+import axios from 'axios';
+
+const api = axios.create({
+  baseURL: 'https://api.example.com'
+});
+
+const { data } = await api.get('/users');
+```
+
+```typescript
+// HTTP Client
+import { HttpClient } from 'httprest-client';
+
+const api = new HttpClient({
+  baseURL: 'https://api.example.com'
+});
+
+const { data } = await api.get('/users');
+```
 
 ## Features
 
@@ -29,19 +92,19 @@ A lightweight, feature-rich HTTP client for React and Node.js projects that main
 ## Installation
 
 ```bash
-npm install @http-client/core
+npm install httprest-client
 ```
 
 or
 
 ```bash
-yarn add @http-client/core
+yarn add httprest-client
 ```
 
 or
 
 ```bash
-pnpm add @http-client/core
+pnpm add httprest-client
 ```
 
 ## Quick Start
@@ -49,7 +112,7 @@ pnpm add @http-client/core
 ### Basic Usage (Axios-style)
 
 ```typescript
-import { HttpClient } from '@http-client/core';
+import { HttpClient } from 'httprest-client';
 
 // Create an instance
 const api = new HttpClient({
@@ -81,7 +144,7 @@ await api.delete('/users/1');
 ```typescript
 // hooks/useApi.ts
 import { useEffect, useState } from 'react';
-import { HttpClient } from '@http-client/core';
+import { HttpClient } from 'httprest-client';
 
 const api = new HttpClient({
   baseURL: process.env.REACT_APP_API_URL
@@ -129,7 +192,7 @@ export function UserList() {
 ### Interceptors (Axios-compatible)
 
 ```typescript
-import { HttpClient, HttpClientError } from '@http-client/core';
+import { HttpClient, HttpClientError } from 'httprest-client';
 
 const api = new HttpClient({
   baseURL: 'https://api.example.com'
@@ -172,7 +235,7 @@ api.interceptors.response.use(
 ### Advanced Configuration
 
 ```typescript
-import { HttpClient } from '@http-client/core';
+import { HttpClient } from 'httprest-client';
 
 const api = new HttpClient({
   baseURL: 'https://api.example.com',
@@ -266,7 +329,7 @@ try {
 ## File Transfer
 
 ```typescript
-import { downloadBlob, extractFilenameFromContentDisposition } from '@http-client/core';
+import { downloadBlob, extractFilenameFromContentDisposition } from 'httprest-client';
 
 const response = await client.get('/download', { responseType: 'blob' });
 const filename = extractFilenameFromContentDisposition(response.headers['content-disposition']);
@@ -325,7 +388,7 @@ interface RequestConfig {
 ## Error Handling
 
 ```typescript
-import { HttpClientError, HttpClientTimeoutError } from '@http-client/core';
+import { HttpClientError, HttpClientTimeoutError } from 'httprest-client';
 
 try {
   const response = await api.get('/data');
@@ -349,7 +412,7 @@ import {
   extractFilenameFromContentDisposition,
   getFilenameFromResponseHeaders,
   inferExtensionFromMimeType
-} from '@http-client/core';
+} from 'httprest-client';
 
 // Download a file
 const response = await api.get('/api/document.pdf', { 
@@ -386,7 +449,7 @@ import axios from 'axios';
 const api = axios.create({ baseURL: 'https://api.example.com' });
 
 // After
-import { HttpClient } from '@http-client/core';
+import { HttpClient } from 'httprest-client';
 const api = new HttpClient({ baseURL: 'https://api.example.com' });
 
 // Everything else stays the same! ✨
@@ -400,10 +463,10 @@ const { data } = await api.get('/users');
 1. **Configure package.json:**
    ```json
    {
-     "name": "@your-org/http-client",
+    "name": "httprest-client",
      "version": "1.0.0",
-     "author": "Your Name",
-     "repository": { "type": "git", "url": "https://github.com/your-org/http-client" }
+    "author": "Sadinho",
+    "repository": { "type": "git", "url": "git+https://github.com/sadinho/httpClient.git" }
    }
    ```
 
@@ -440,7 +503,7 @@ The repository includes GitHub Actions workflow for automatic publishing.
 3. **Update package.json:**
    ```json
    {
-     "name": "@your-org/http-client"
+    "name": "httprest-client"
    }
    ```
 
@@ -506,7 +569,7 @@ We welcome contributions! See [CONTRIBUTING.md](./CONTRIBUTING.md) for guideline
 ### API Service with Auth
 
 ```typescript
-import { HttpClient, HttpClientError } from '@http-client/core';
+import { HttpClient, HttpClientError } from 'httprest-client';
 
 class ApiService {
   private api: HttpClient;
@@ -566,7 +629,7 @@ export const apiService = new ApiService(
 
 ```typescript
 import { useEffect, useState } from 'react';
-import { HttpClientError } from '@http-client/core';
+import { HttpClientError } from 'httprest-client';
 import { apiService } from './services/api';
 
 export function useData<T>(endpoint: string) {

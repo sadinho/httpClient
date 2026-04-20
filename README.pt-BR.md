@@ -1,14 +1,28 @@
 # HTTP Client
 
-> **Cliente HTTP compatível com Axios** com suporte TypeScript, interceptadores, retry automático e timeout — sem dependência do axios.
+> **Substituto direto do Axios** com suporte TypeScript, interceptadores, retry automático e timeout — sem dependência do axios.
 
-Um cliente HTTP leve e poderoso para projetos React e Node.js que mantém compatibilidade de API com Axios enquanto reduz o tamanho do bundle e dependências.
+**Pronto para migração de equipes que querem sair do Axios.**
+
+Um cliente HTTP moderno para equipes que usam React e Node.js e querem substituir o Axios por uma alternativa menor, sem dependências de produção e baseada em Fetch.
+
+> **Nota de segurança:** este projeto foi criado em resposta às recentes falhas e preocupações de segurança reportadas no Axios. O objetivo é oferecer uma alternativa moderna, menor e sem dependências de produção para equipes que querem sair do axios em ambientes críticos.
 
 **Português Brasileiro** | [English](./README.md)
 
+## Por que não Axios?
+
+O Axios é uma biblioteca sólida, mas muitas equipes hoje querem um cliente menor, sem dependências de produção, com runtime mais simples e uma postura de segurança mais clara. O HTTP Client foi criado para esse cenário de migração.
+
+- Substitua o Axios com mudanças mínimas no código
+- Remova uma dependência de produção da stack
+- Use uma camada de transporte baseada em Fetch
+- Mantenha interceptadores, timeout, retry e helpers de arquivos
+- Adote um cliente criado especificamente após as recentes preocupações de segurança do Axios
+
 ## Por que HTTP Client?
 
-- 🎯 **API Compatível com Axios**: Substitui Axios sem mudar seus padrões de código
+- 🎯 **Substituir o Axios**: Troca o Axios sem mudar seus padrões de código
 - 🚀 **Leve**: ~5KB minificado, zero dependências de produção
 - 📝 **Totalmente Tipado**: Suporte completo a TypeScript
 - 🔄 **Interceptadores**: Interceptadores de request e response (mesmo padrão do Axios)
@@ -17,6 +31,55 @@ Um cliente HTTP leve e poderoso para projetos React e Node.js que mantém compat
 - 📦 **Transferência de Arquivos**: Utilitários para download e manipulação de arquivos
 - 🎯 **Flexível**: Suporte para todos os métodos HTTP e tipos de response
 - ⚡ **Rápido**: Construído na moderna Fetch API
+
+## Comparativo com Axios
+
+| Capacidade | HTTP Client | Axios |
+| --- | --- | --- |
+| Substituição direta da API | Sim | Sim |
+| Dependências em produção | Zero | Sim |
+| Tamanho do bundle | Menor | Maior |
+| Suporte a TypeScript | Nativo | Nativo |
+| Interceptadores | Sim | Sim |
+| Retry | Nativo | Exige configuração extra |
+| Timeout | Nativo | Sim |
+| Helpers para arquivos | Sim | Limitado |
+| Camada de transporte | Fetch API | Camada de adapter própria |
+| Postura de segurança | Projetado como alternativa enxuta | Depende do ciclo de vida do pacote upstream |
+
+## Migrando do Axios
+
+A API foi desenhada para ser familiar, então grande parte do código Axios pode ser movida com poucas alterações.
+
+| Axios | HTTP Client |
+| --- | --- |
+| `axios.create({ baseURL })` | `new HttpClient({ baseURL })` |
+| `axios.get('/usuarios')` | `api.get('/usuarios')` |
+| `axios.post('/usuarios', data)` | `api.post('/usuarios', data)` |
+| `axios.interceptors.request.use(...)` | `api.interceptors.request.use(...)` |
+| `axios.interceptors.response.use(...)` | `api.interceptors.response.use(...)` |
+
+```typescript
+// Axios
+import axios from 'axios';
+
+const api = axios.create({
+  baseURL: 'https://api.example.com'
+});
+
+const { data } = await api.get('/usuarios');
+```
+
+```typescript
+// HTTP Client
+import { HttpClient } from 'httprest-client';
+
+const api = new HttpClient({
+  baseURL: 'https://api.example.com'
+});
+
+const { data } = await api.get('/usuarios');
+```
 
 ## Características
 
@@ -29,19 +92,19 @@ Um cliente HTTP leve e poderoso para projetos React e Node.js que mantém compat
 ## Instalação
 
 ```bash
-npm install @http-client/core
+npm install httprest-client
 ```
 
 ou
 
 ```bash
-yarn add @http-client/core
+yarn add httprest-client
 ```
 
 ou
 
 ```bash
-pnpm add @http-client/core
+pnpm add httprest-client
 ```
 
 ## Início Rápido
@@ -49,7 +112,7 @@ pnpm add @http-client/core
 ### Uso Básico (estilo Axios)
 
 ```typescript
-import { HttpClient } from '@http-client/core';
+import { HttpClient } from 'httprest-client';
 
 // Criar uma instância
 const api = new HttpClient({
@@ -81,7 +144,7 @@ await api.delete('/usuarios/1');
 ```typescript
 // hooks/useApi.ts
 import { useEffect, useState } from 'react';
-import { HttpClient } from '@http-client/core';
+import { HttpClient } from 'httprest-client';
 
 const api = new HttpClient({
   baseURL: process.env.REACT_APP_API_URL
@@ -129,7 +192,7 @@ export function ListaUsuarios() {
 ### Interceptadores (compatível com Axios)
 
 ```typescript
-import { HttpClient, HttpClientError } from '@http-client/core';
+import { HttpClient, HttpClientError } from 'httprest-client';
 
 const api = new HttpClient({
   baseURL: 'https://api.example.com'
@@ -172,7 +235,7 @@ api.interceptors.response.use(
 ### Configuração Avançada
 
 ```typescript
-import { HttpClient } from '@http-client/core';
+import { HttpClient } from 'httprest-client';
 
 const api = new HttpClient({
   baseURL: 'https://api.example.com',
@@ -226,7 +289,7 @@ interface RequestConfig {
 ## Tratamento de Erros
 
 ```typescript
-import { HttpClientError, HttpClientTimeoutError } from '@http-client/core';
+import { HttpClientError, HttpClientTimeoutError } from 'httprest-client';
 
 try {
   const response = await api.get('/dados');
@@ -250,7 +313,7 @@ import {
   extractFilenameFromContentDisposition,
   getFilenameFromResponseHeaders,
   inferExtensionFromMimeType
-} from '@http-client/core';
+} from 'httprest-client';
 
 // Baixar um arquivo
 const response = await api.get('/api/documento.pdf', { 
@@ -287,7 +350,7 @@ import axios from 'axios';
 const api = axios.create({ baseURL: 'https://api.example.com' });
 
 // Depois
-import { HttpClient } from '@http-client/core';
+import { HttpClient } from 'httprest-client';
 const api = new HttpClient({ baseURL: 'https://api.example.com' });
 
 // Todo o resto permanece igual! ✨
@@ -301,10 +364,10 @@ const { data } = await api.get('/usuarios');
 1. **Configure o package.json:**
    ```json
    {
-     "name": "@sua-org/http-client",
+    "name": "httprest-client",
      "version": "1.0.0",
-     "author": "Seu Nome",
-     "repository": { "type": "git", "url": "https://github.com/sua-org/http-client" }
+    "author": "Sadinho",
+    "repository": { "type": "git", "url": "git+https://github.com/sadinho/httpClient.git" }
    }
    ```
 
@@ -341,7 +404,7 @@ O repositório inclui workflow do GitHub Actions para publicação automática.
 3. **Atualizar package.json:**
    ```json
    {
-     "name": "@sua-org/http-client"
+    "name": "httprest-client"
    }
    ```
 
@@ -407,7 +470,7 @@ Contribuições são bem-vindas! Veja [CONTRIBUTING.md](./CONTRIBUTING.md) para 
 ### Serviço de API com Autenticação
 
 ```typescript
-import { HttpClient, HttpClientError } from '@http-client/core';
+import { HttpClient, HttpClientError } from 'httprest-client';
 
 class ServicoAPI {
   private api: HttpClient;
@@ -467,7 +530,7 @@ export const servicoAPI = new ServicoAPI(
 
 ```typescript
 import { useEffect, useState } from 'react';
-import { HttpClientError } from '@http-client/core';
+import { HttpClientError } from 'httprest-client';
 import { servicoAPI } from './services/api';
 
 export function useDados<T>(endpoint: string) {
